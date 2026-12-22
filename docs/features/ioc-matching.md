@@ -33,7 +33,7 @@ IOC types are auto-detected from the input using an ordered pattern-matching sys
 | **IPv4 Address** | Dotted notation with optional CIDR | `192.168.1.100`, `10.0.0.0/24` |
 | **IPv6 Address** | Full and compressed notation | `fe80::1`, `2001:db8::1` |
 | **Email Address** | Standard email format | `attacker@evil.com` |
-| **Crypto Wallet** | Bitcoin, Ethereum, Monero addresses | `bc1q...`, `0x...` |
+| **Crypto Wallet** | Bitcoin, Ethereum, Monero, Nano addresses | `bc1q...`, `0x...`, `nano_...` |
 | **User Agent String** | `Mozilla/` prefix | `Mozilla/5.0 (Windows NT...` |
 | **Domain Name** | FQDN patterns (auto-disambiguated) | `evil.example.com` |
 

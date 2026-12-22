@@ -69,3 +69,14 @@ test("comments are skipped and duplicates deduped", () => {
   assert.equal(r.length, 1);
   assert.equal(r[0].category, "IPv4_Address");
 });
+
+test("crypto wallets: Bitcoin, Ethereum and Nano", () => {
+  assert.equal(cat("1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"), "Crypto_Wallet");
+  assert.equal(cat("0x742d35Cc6634C0532925a3b844Bc9e7595f8fE42"), "Crypto_Wallet");
+  const xno = "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3";
+  assert.equal(cat(xno), "Crypto_Wallet");
+  assert.equal(cat(xno.replace("nano_", "xrb_")), "Crypto_Wallet");
+  // One character short, or a character outside Nano's alphabet: not a wallet
+  assert.notEqual(cat(xno.slice(0, -1)), "Crypto_Wallet");
+  assert.notEqual(cat(xno.slice(0, -1) + "l"), "Crypto_Wallet");
+});

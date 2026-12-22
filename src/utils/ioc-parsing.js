@@ -24,8 +24,9 @@ export const IOC_CATEGORY_PATTERNS = [
   ["Mutex",        /^(Global\\|Local\\)/],
   // Host — File paths (C:\..., \\server\..., /usr/... — must have separator after root)
   ["File_Path",    /^([A-Za-z]:\\[^\s]|\\\\[^\\]+\\|\/[^\s]+\/)/],
-  // Network — Crypto wallets (Bitcoin, Ethereum, Monero)
-  ["Crypto_Wallet", /^(1[1-9A-HJ-NP-Za-km-z]{25,34}|3[1-9A-HJ-NP-Za-km-z]{25,34}|bc1[a-z0-9]{25,90}|0x[0-9a-fA-F]{40}|4[0-9AB][1-9A-HJ-NP-Za-km-z]{93})$/],
+  // Network — Crypto wallets (Bitcoin, Ethereum, Monero, Nano)
+  // Nano: "nano_" (or legacy "xrb_") + 60 chars of Nano's base32 alphabet (no 0, 2, l, v)
+  ["Crypto_Wallet", /^(1[1-9A-HJ-NP-Za-km-z]{25,34}|3[1-9A-HJ-NP-Za-km-z]{25,34}|bc1[a-z0-9]{25,90}|0x[0-9a-fA-F]{40}|4[0-9AB][1-9A-HJ-NP-Za-km-z]{93}|(?:nano|xrb)_[13][13-9a-km-uw-z]{59})$/],
   // Network — User agent strings
   ["User_Agent_String", /^Mozilla\//i],
   // NOTE: File_Name vs Domain_Name is handled by custom logic in parseIocText (not simple regex order)
